@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeaZ — Đồ uống và đồ ăn</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand" aria-label="TeaZ">TeaZ<sup>✳</sup></a>
+    <nav class="categories" aria-label="Danh mục">
+      <button aria-pressed="true">Đồ uống</button>
+      <button aria-pressed="false">Đồ ăn</button>
+    </nav>
+    <button id="bag" aria-haspopup="dialog"><i aria-hidden="true"></i> Giỏ hàng <span id="count">0</span></button>
+  </header>
+  <main>
+    <section class="showcase" aria-label="Chọn món">
+      <button class="arrow" id="prev" aria-label="Món trước">←</button>
+      <div class="stage">
+        <div class="word" aria-hidden="true">MATCHA</div>
+        <div class="shadow"></div>
+        <div class="scene">
+          <div class="orbit"></div>
+          <div class="bakery"></div>
+        </div>
+      </div>
+      <button class="arrow" id="next" aria-label="Món tiếp theo">→</button>
+    </section>
+    <section class="controls">
+      <div class="description" aria-live="polite">
+        <h1>Trà xanh Matcha</h1>
+        <p>Vị trà đậm, hậu ngọt thanh.</p>
+      </div>
+      <nav class="choices" aria-label="Các món"></nav>
+      <button id="add">Thêm vào giỏ <span>35.000 ₫</span></button>
+    </section>
+  </main>
+  <dialog aria-labelledby="bagTitle">
+    <div class="dialog-heading">
+      <h2 id="bagTitle">Giỏ hàng</h2>
+      <button id="close" aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div id="items"></div>
+    <div class="total"><strong>Tổng cộng</strong><strong id="total"></strong></div>
+    <button id="continue">Chọn thêm món</button>
+  </dialog>
+</body>
+</html>

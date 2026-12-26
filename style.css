@@ -1,0 +1,138 @@
+:root {
+  --ink: #142e1c;
+  --paper: #c6e983;
+  --edge: clamp(22px, 4.5vw, 90px);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 42%, #ffffff4d, transparent 65%), var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+button, a { font: inherit; color: inherit; cursor: pointer; text-decoration: none }
+button { border: 0; padding: 0; background: none }
+nav button[hidden] { display: none }
+button:focus-visible, a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
+header, .controls, .dialog-heading, .total, .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { padding: clamp(16px, 3.5vh, 40px) var(--edge) 0; display: grid; grid-template-columns: 1fr auto 1fr }
+.brand { justify-self: start }
+#bag { justify-self: end }
+.categories { background: none; gap: 24px; padding: 0 }
+.categories button { padding: 0; min-height: 40px; border-radius: 0; border-bottom: 2px solid transparent; opacity: .72 }
+.categories button[aria-pressed=true], .categories button:hover { background: none; box-shadow: none; opacity: 1; border-color: currentColor }
+.brand { font-size: clamp(36px, 4vw, 58px); font-weight: 1000; line-height: 1; font-style: italic; letter-spacing: -.095em }
+.brand sup { display: inline-block; font: 900 .42em Arial; vertical-align: top; margin-left: .15em }
+#bag, #add, #continue, nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 12px;
+  min-height: 48px;
+}
+#bag { border: 1px solid currentColor; padding: 0 12px 0 20px }
+#bag i { width: 16px; height: 15px; border: 1.6px solid; border-radius: 2px 2px 4px 4px; position: relative }
+#bag i::before { content: ""; position: absolute; left: 2px; top: -7px; width: 7px; height: 7px; border: 1.6px solid; border-radius: 6px 6px 0 0; border-bottom: 0 }
+#count { background: var(--ink); color: white; border-radius: 20px; padding: 5px 8px; min-width: 26px }
+main { flex: 1; display: flex; flex-direction: column }
+.showcase { flex: 1; min-height: 390px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding-inline: var(--edge) }
+.arrow { width: clamp(48px, 5vw, 74px); aspect-ratio: 1; border: 1px solid currentColor; border-radius: 50%; font: 400 30px Arial; z-index: 2; transition: background .25s, transform .25s }
+.arrow:hover, #bag:hover { background: #ffffff55 }
+.arrow:active, #add:active { transform: scale(.94) }
+.stage { position: relative; height: 100%; touch-action: pan-y; user-select: none; cursor: grab; perspective: 1050px; --size: min(55dvh, 37vw, 600px) }
+.stage:active { cursor: grabbing }
+.word { position: absolute; inset: 0; display: grid; place-content: center; font: 1000 min(18vw, 33dvh) / .95 Arial, sans-serif; letter-spacing: -.085em; padding-right: .085em; color: #ffffe9; pointer-events: none }
+.scene, .orbit, .drink, .bakery, .dish { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none }
+.dish { display: grid; place-items: center; margin: auto; width: min(47vw, 66dvh); height: var(--size); opacity: 0 }
+.dish img { width: 100%; max-height: 95%; object-fit: contain; filter: drop-shadow(0 12px 10px #622e1226) }
+.dish.cookie, .dish.tart { width: min(38vw, 55dvh) }
+.dish .crumb {
+  position: absolute;
+  height: 2.1%;
+  width: 2.5%;
+  border-radius: 70% 20% 55% 30%;
+  background: linear-gradient(145deg, #fff2ba, var(--crumb) 60%, #643013);
+  box-shadow: 1px 4px 5px #582c1824;
+}
+.stage.food .word { font-size: min(17vw, 30dvh); letter-spacing: -.065em }
+.stage.food .shadow { width: calc(var(--size) * .8); top: calc(50% + var(--size) * .48) }
+.drink { margin: auto; width: var(--size); height: var(--size); backface-visibility: hidden }
+.drink img { position: absolute; user-select: none; -webkit-user-drag: none }
+.can { height: 100%; left: 30%; transform: translateZ(55px); filter: drop-shadow(8px 18px 14px #17281030) }
+.fruit { width: 30%; left: 2%; top: 12%; transform: translateZ(-40px) rotate(-28deg); filter: drop-shadow(6px 12px 10px #18391c22) }
+.slice { width: 30%; right: -4%; bottom: 10%; transform: translateZ(110px) rotate(19deg); filter: drop-shadow(5px 12px 8px #18391c30) }
+.matcha .fruit { width: 39%; left: -7%; top: 5% }
+.matcha .slice { width: 42%; right: -12%; bottom: 7% }
+.small-leaf { top: 68%; left: 5%; width: 17%; transform: translateZ(120px) rotate(145deg) }
+.shadow { position: absolute; left: 50%; top: calc(50% + var(--size) * .56); width: calc(var(--size) * .47); height: 4%; transform: translateX(-50%); background: #17281050; filter: blur(13px); border-radius: 50% }
+.controls { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; padding: 12px var(--edge) clamp(26px, 5vh, 60px) }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(22px, 2.1vw, 34px); letter-spacing: -.055em }
+.description p { margin-top: 7px; font-size: 15px; line-height: 1.4 }
+nav { display: flex; gap: 6px; padding: 5px; border-radius: 50px; background: #ffffff45 }
+nav button { min-height: 44px; padding: 0 18px; gap: 8px; transition: background .25s }
+nav button[aria-pressed=true] { background: #fffff4; box-shadow: 0 3px 10px #182c1612 }
+nav button:hover { background: #ffffff8a }
+nav i { width: 13px; height: 13px; background: var(--color); border-radius: 50%; box-shadow: inset 0 0 0 1px #0002 }
+#add, #continue { background: var(--ink); color: #fff; padding: 0 24px; min-height: 56px; justify-self: end; transition: transform .25s }
+#add span { padding-left: 15px; border-left: 1px solid #ffffff70 }
+dialog { border: 0; background: #fffff7; color: #15281c; border-radius: 24px; padding: 28px; width: min(420px, 92vw); max-height: 90dvh }
+dialog::backdrop { background: #0b221445; backdrop-filter: blur(6px) }
+body:has(dialog[open]) { overflow: hidden }
+h2 { letter-spacing: -.045em }
+#close { width: 44px; height: 44px; font-size: 32px }
+#items { margin: 22px 0 }
+.item { gap: 14px; padding: 14px 0; border-top: 1px solid #15281c20 }
+.item img { height: 68px; width: 48px; object-fit: contain }
+.item div { flex: 1; line-height: 1.6 }
+.item small { display: block }
+.item button { border: 1px solid #15281c55; border-radius: 50%; height: 35px; width: 35px; font-size: 20px }
+.total { padding: 18px 0 24px; border-top: 1px solid #15281c20 }
+#continue { width: 100% }
+@media (max-width: 1000px) {
+  .controls { grid-template-columns: 1fr 1fr; row-gap: 24px }
+  .choices { grid-area: 1 / 1 / 2 / -1; justify-self: center }
+}
+@media (max-width: 700px) {
+  header { padding-top: 18px; grid-template-columns: 1fr auto; row-gap: 5px }
+  .categories { grid-area: 2 / 1 / 3 / -1; justify-self: center; gap: 24px }
+  .categories button { padding: 0; font-size: 14px; min-height: 36px }
+  .dish, .dish.cookie, .dish.tart { width: min(68vw, 42dvh) }
+  .stage.food .word { font-size: 19vw }
+  #bag { font-size: 13px; min-height: 42px; padding-left: 14px; gap: 8px }
+  .showcase { min-height: 310px; padding: 0; grid-template-columns: 1fr }
+  .stage { grid-area: 1 / 1; --size: min(43dvh, 76vw); perspective: 840px }
+  .arrow { grid-area: 1 / 1; width: 42px; font-size: 23px; margin: 0 14px; align-self: center }
+  #prev { justify-self: start }
+  #next { justify-self: end }
+  .word { font-size: 21vw }
+  .fruit, .matcha .fruit { left: 0; top: 3%; width: 29% }
+  .slice, .matcha .slice { right: -1%; width: 30%; bottom: 5% }
+  .small-leaf { left: 10%; top: 75% }
+  .controls { grid-template-columns: 1fr; gap: 20px; padding-top: 16px; text-align: center }
+  .choices { gap: 2px; padding: 4px }
+  .choices button { padding-inline: clamp(8px, 2.8vw, 22px); font-size: 13px; gap: 6px }
+  nav i { width: 11px; height: 11px }
+  .description p { font-size: 14px }
+  #add { justify-self: stretch; min-height: 52px }
+  dialog { padding: 20px }
+}
+@media(max-height: 680px) and (max-width: 700px) {
+  .showcase { min-height: 225px }
+  .controls { gap: 12px; padding-bottom: 16px }
+  .stage { --size: min(34dvh, 69vw) }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { transition: none !important }
+}
